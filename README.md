@@ -2,7 +2,7 @@
 
 Dump the structure of an ASN.1 file.
 
-[![Maven](https://github.com/thomasleplus/asn1dump/workflows/Maven/badge.svg)](https://github.com/thomasleplus/asn1dump/actions?query=workflow:"Maven")
+[![Maven](https://github.com/thomasleplus/asn1dump/actions/workflows/maven.yml/badge.svg?branch=main)](https://github.com/thomasleplus/asn1dump/actions?query=workflow:"Maven"+branch:main)
 
 > [!NOTE]
 > This project was rewritten in Java to use a memory-safe language. If
