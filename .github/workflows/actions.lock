@@ -16,7 +16,7 @@ workflows:
         - 'microsoft/devskim-action@v1.0.16'
     '.github/workflows/maven-check-versions.yml':
         - 'actions/checkout@v7.0.1'
-        - 'leplusorg/docker-maven-check-versions@v3.10.2'
+        - 'leplusorg/docker-maven-check-versions@v3.10.3'
     '.github/workflows/maven.yml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
@@ -74,9 +74,9 @@ dependencies:
         commit: 'sha1-819595899d1cfe1cc8699600736abce75d59edb3'
         owner_id: 9919
         repo_id: 259445878
-    'leplusorg/docker-maven-check-versions@v3.10.2':
-        ref: 'v3.10.2'
-        commit: 'sha1-b242266fa58bfed0b099c57f364039f32728e82a'
+    'leplusorg/docker-maven-check-versions@v3.10.3':
+        ref: 'v3.10.3'
+        commit: 'sha1-ff9fa36866d8f207cdb5d03738dd9a90b0908be1'
         owner_id: 97690834
         repo_id: 571065556
     'microsoft/devskim-action@v1.0.16':

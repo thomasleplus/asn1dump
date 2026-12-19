@@ -17,7 +17,7 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
       - name: Check the versions
-        uses: leplusorg/docker-maven-check-versions@v3.10.2
+        uses: leplusorg/docker-maven-check-versions@v3.10.3
         with:
           ignore: |
             (?i).+-(alpha|beta).+
