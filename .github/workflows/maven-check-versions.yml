@@ -17,6 +17,9 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
       - name: Check the versions
-        uses: docker://leplusorg/maven-check-versions:3.9.11@sha256:cabe45dc45c644032ba61b2f43e304baf382e834efe76d74a81c666b893c5dc2
-        env:
-          MAVEN_CLI_EXTRA_OPTS: "-DprocessDependencyManagementTransitive=false -Dmaven.version.ignore=(?i).+-(alpha|beta).+,(?i).+-m\\d+,(?i).+-rc\\d+"
+        uses: leplusorg/docker-maven-check-versions@v3.10.2
+        with:
+          ignore: |
+            (?i).+-(alpha|beta).+
+            (?i).+-m\d+
+            (?i).+-rc\d+
