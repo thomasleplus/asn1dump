@@ -63,7 +63,7 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <java.minVersion>17</java.minVersion>
-    <dependencyCheck.version>13.0.0</dependencyCheck.version>
+    <dependencyCheck.version>13.1.0</dependencyCheck.version>
     <!-- Off unless an NVD API key reaches the build; the nvd-api-key profile
          below turns it on. The scan genuinely cannot run without one: the NVD
          API rejects an empty key outright rather than falling back to
