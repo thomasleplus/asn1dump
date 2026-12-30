@@ -95,6 +95,8 @@ maven-check-versions:
       - .m2/repository
   variables:
     MAVEN_CLI_EXTRA_OPTS: "-DprocessDependencyManagementTransitive=false -Dmaven.version.ignore=(?i).+-(alpha|beta).+,(?i).+-m\\d+,(?i).+-rc\\d+"
+  script:
+    - "/opt/maven-check-versions.sh"
   timeout: 10 minutes
 
 maven:jdk17:

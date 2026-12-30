@@ -17,16 +17,6 @@
     </license>
   </licenses>
   <distributionManagement>
-    <snapshotRepository>
-      <id>ossrh</id>
-      <name>Central Repository OSSRH</name>
-      <url>https://oss.sonatype.org/content/repositories/snapshots</url>
-    </snapshotRepository>
-    <repository>
-      <id>ossrh</id>
-      <name>Central Repository OSSRH</name>
-      <url>https://oss.sonatype.org/service/local/staging/deploy/maven2/</url>
-    </repository>
     <site>
       <id>github</id>
       <url>scm:git:https://github.com/thomasleplus/Asn1dump.git</url>
@@ -159,6 +149,7 @@
           <showWarnings>true</showWarnings>
           <compilerArgs>
             <arg>-Xlint:all</arg>
+            <arg>-Xdoclint:all</arg>
             <arg>-Werror</arg>
           </compilerArgs>
         </configuration>
