@@ -13,6 +13,7 @@ import org.bouncycastle.asn1.util.ASN1Dump;
 /** Main class. */
 public final class Main {
 
+  /** Not instantiable. */
   private Main() {
     super();
   }

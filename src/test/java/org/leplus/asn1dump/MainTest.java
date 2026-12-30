@@ -9,7 +9,13 @@ import java.nio.file.Paths;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
+/** Tests the {@link Main} class. */
 class MainTest {
+
+  /** Creates the test. */
+  MainTest() {
+    super();
+  }
 
   /** Path to the first sample DER file. */
   public static final String INPUT_1 = "src/test/resources/sample1.der";
@@ -29,6 +35,11 @@ class MainTest {
   /** Path to the third expected output file. */
   public static final String OUTPUT_3 = "src/test/resources/sample3.txt";
 
+  /**
+   * Tests dumping the first sample DER file.
+   *
+   * @throws IOException if an I/O error occurs
+   */
   @Test
   void readAndPrint1() throws IOException {
     final byte[] expected = Files.readAllBytes(Paths.get(OUTPUT_1));
@@ -37,6 +48,11 @@ class MainTest {
     Assertions.assertArrayEquals(expected, out.toByteArray());
   }
 
+  /**
+   * Tests dumping the second sample DER file.
+   *
+   * @throws IOException if an I/O error occurs
+   */
   @Test
   void readAndPrint2() throws IOException {
     final byte[] expected = Files.readAllBytes(Paths.get(OUTPUT_2));
@@ -45,6 +61,11 @@ class MainTest {
     Assertions.assertArrayEquals(expected, out.toByteArray());
   }
 
+  /**
+   * Tests dumping the third sample DER file.
+   *
+   * @throws IOException if an I/O error occurs
+   */
   @Test
   void readAndPrint3() throws IOException {
     final byte[] expected = Files.readAllBytes(Paths.get(OUTPUT_3));
