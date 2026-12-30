@@ -34,6 +34,8 @@ jobs:
   maven:
     runs-on: ubuntu-latest
     strategy:
+      # Let the other jobs finish when one fails (e.g. on a flaky download)
+      fail-fast: false
       matrix:
         java: [17, 21, 25, 26]
     name: Java ${{ matrix.java }}
@@ -68,6 +70,28 @@ jobs:
           key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
           restore-keys: |
             ${{ runner.os }}-maven-
+      - name: Cache Maven wrapper
+        # mvnw installs Maven under ~/.m2/wrapper, outside of the cached
+        # repository, so cache it too instead of downloading it from Maven
+        # Central in every job.
+        uses: actions/cache@v6.1.0
+        with:
+          path: ~/.m2/wrapper
+          key: ${{ runner.os }}-maven-wrapper-${{ hashFiles('**/.mvn/wrapper/maven-wrapper.properties') }}
+      - name: Download Maven
+        shell: bash
+        run: |
+          set -euo pipefail
+          IFS=$'\n\t'
+          # Maven Central sometimes answers 403 to GitHub runners and mvnw
+          # only retries 5xx and 429 responses, so retry the download here.
+          for i in 1 2 3; do
+            if ./mvnw --version; then
+              exit 0
+            fi
+            sleep $((i * 20))
+          done
+          ./mvnw --version
       - name: Build with Maven
         shell: bash
         run: |
